@@ -160,6 +160,11 @@ Code layout: `crel` is the host entry point, `bin/crel.php` the command line, an
 `src/` holds one class per concern. The code uses the PHP standard library only.
 `src/Sources.php` holds every URL crel reads.
 
+## Contact
+
+Questions: johannes@civico.de. Report security issues to security@civico.de,
+see [SECURITY.md](SECURITY.md).
+
 ## License
 
 AGPL-3.0, see [LICENSE](LICENSE).
