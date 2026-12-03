@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Host entry point: builds the toolchain image (cached) and runs a crel command in it.
+# The working directory and the work directory are mounted at their host paths, so paths
+# printed inside the container are valid on the host.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+WORK="${CREL_WORK:-${XDG_CACHE_HOME:-$HOME/.cache}/crel}"
+mkdir -p "$WORK/build"
+WORK="$(cd "$WORK" && pwd)"
+
+IMAGE="$(docker build -q "$ROOT")"
+
+tty_args=(-i)
+[ -t 0 ] && [ -t 1 ] && tty_args=(-it)
+
+# `crel --exec <cmd...>` runs a command in the toolchain instead (tests, lint).
+cmd=(php /opt/crel/bin/crel.php "$@")
+if [ "${1:-}" = "--exec" ]; then
+  shift
+  cmd=("$@")
+fi
+
+exec docker run --rm "${tty_args[@]}" \
+  --user "$(id -u):$(id -g)" \
+  -e HOME="${WORK}/home" \
+  -e COMPOSER_HOME="${WORK}/composer" \
+  -e CREL_WORK="${WORK}" \
+  -e CREL_IMAGE="${IMAGE}" \
+  -e CREL_LAB_TOKEN \
+  -v "${ROOT}:/opt/crel:ro" \
+  -v "${WORK}:${WORK}" \
+  -v "${WORK}/build:/home/jenkins/buildkit/build/cividist" \
+  -v "${PWD}:${PWD}" \
+  -w "${PWD}" \
+  "${IMAGE}" "${cmd[@]}"

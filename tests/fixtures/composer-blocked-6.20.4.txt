@@ -1,0 +1,7 @@
+Loading composer repositories with package information
+Updating dependencies
+Your requirements could not be resolved to an installable set of packages.
+
+  Problem 1
+    - Root composer.json requires civicrm/civicrm-core 6.20.4 -> satisfiable by civicrm/civicrm-core[6.20.4].
+    - civicrm/civicrm-core 6.20.4 requires phpoffice/phpspreadsheet ^5 < 5.10 -> found phpoffice/phpspreadsheet[5.0.0, ..., 5.9.0] but these were not loaded, because they are affected by security advisories ("PKSA-r15m-kszr-8n8q", "PKSA-dxd5-wy68-pq29"). Go to https://packagist.org/security-advisories/ to find advisory details.

@@ -1,0 +1,47 @@
+{
+    "git": {
+        "civicrm-backdrop@1.x": {
+            "branch": "origin/1.x-6.20",
+            "commit": "61f37c295a34d833a2a2f5535c6e5bb18bea19ef"
+        },
+        "civicrm-core": {
+            "branch": "origin/6.20",
+            "commit": "e9096da8e8f9558b3c29c11448fdcd0e61d9d8a6"
+        },
+        "civicrm-drupal-8": {
+            "branch": "origin/6.20",
+            "commit": "bd2f633f95614fe3e1bfbe5d39e11656b29260b8"
+        },
+        "civicrm-drupal@7.x": {
+            "branch": "origin/7.x-6.20",
+            "commit": "170b7eb3acb9ffba206b9d29b0637c8a7799cdac"
+        },
+        "civicrm-joomla": {
+            "branch": "origin/6.20",
+            "commit": "722e01bbd0d59436657b0b96377dc1885a3a400f"
+        },
+        "civicrm-packages": {
+            "branch": "origin/6.20",
+            "commit": "bf78d41375c7b9d68bf597880ae0dc0df6aaa554"
+        },
+        "civicrm-wordpress": {
+            "branch": "origin/6.20",
+            "commit": "5d5af373cc1c8a5bb761faf873ae5296561509b2"
+        }
+    },
+    "tar": {
+        "Backdrop": "civicrm-6.20.4-backdrop.tar.gz",
+        "Drupal": "civicrm-6.20.4-drupal.tar.gz",
+        "Joomla": "civicrm-6.20.4-joomla.zip",
+        "Joomla5BC": "civicrm-6.20.4-joomla5bc.zip",
+        "L10n": "civicrm-6.20.4-l10n.tar.gz",
+        "Standalone": "civicrm-6.20.4-standalone.tar.gz",
+        "WordPress": "civicrm-6.20.4-wordpress.zip"
+    },
+    "timestamp": {
+        "pretty": "Wed, 02 Dec 2026 15:12:08 -0800",
+        "epoch": 1796253128
+    },
+    "version": "6.20.4",
+    "rev": "6.20.4-077013f0076f4787dc82e055e2c5f1d4"
+}

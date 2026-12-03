@@ -1,0 +1,113 @@
+e9096da8e8f9558b3c29c11448fdcd0e61d9d8a6Seamus LeeRelease Notes update
+39dc7c0e43c362a44cbeabfe8a56e62a40871bd0CiviCRMAdd in class scanner bug fix into RNs
+f3e9374e98bfa38bc4064fe89d45fb705b8d24d2CiviCRMAdd release-notes/6.20.4.md
+efb91a55d200f5f49a47ea516c3820b98054f7acCiviCRMSet version to 6.20.4
+d7c583322c3b0c66889e07c72f715d198eac14a5Seamus LeeRemove unused CKEditor4 files
+4c2fbcdfeffc2d8e9722724b77c57150f4f25732Johannes Filtercivicrm/file: require a delete token to delete a fileThe delete branch of civicrm/file ran for any request with action=delete
+and confirmed=1. With a known file name, the file id was not checked at
+all, so any file could be deleted by id; with id and fcs, a download link
+became a delete link. Both work through GET, so also via CSRF.
+
+Deleting now requires a token of its own, bound to the file and to the
+delete action. The delete links of custom fields and profiles carry it.
+
+
+a3614ecc286d0acb9205e086fec92fd2da5ebbf4Erawat ChamanontAfform.submit: test a file id sent with another contact's join rowSubmits a join row carrying the id of another contact's multi-record custom
+row and that row's file id. The file must be refused, and must not end up
+on the submitter's contact.
+
+0f5ef1eb420d532c44315370732e6c14501a6bd5Erawat ChamanontAfform.submit: only a loaded join record can vouch for a submitted file idassertKnownFileId() looked up the record named by a submitted join id
+without permission checks, so any existing record could vouch for the file
+id sent with it. It now trusts a join id only if it is one of the join
+records loaded for the form entity, the same records saveJoins() updates;
+saveJoins() drops any other id and saves a new record.
+
+Follow-up to security/core#241.
+
+7442cae529d8d17417791f985c2b40d2b547e3d8Johannes Filtersecurity/core#283 - Settings forms - Use the authorised route's groupSettings forms picked their settings group from the last segment of the
+request path. Menu lookup matches the closest registered prefix, so a
+path with an extra segment passed the permission check of a weaker
+route (e.g. civicrm/admin/mail, or an extension's setting-admin page)
+while the form loaded and saved another group (e.g. url, debug, authx).
+
+The group now comes from the matched menu item. FormWrapper sets
+urlPath like the controller does, so tests can supply the route path.
+
+
+b06a937f974f4b9327d4b08e27a603df207d2d61Johannes Filtersecurity/core#259 WorkflowMessage.render: allow ids of records that do not exist
+
+dfc60dff6a2bd426010f4827bf77233c185b7421Matthew Wire (MJW)WorkflowMessage - declare the entity that each id property refers to`GenericWorkflowMessage::$contactID` carries `@fkEntity Contact`, but the equivalent properties on the contribution, membership and participant traits carry nothing, so `participantID`, `eventID`, `membershipID`, `contributionID`, `contributionProductID` and `financialTrxnID` all report a null `fkEntity`.
+
+That leaves no way to tell what a model property points at. Code that wants to populate a model from a set of entity ids — a form builder, an import, anything rendering a template for a record the user picked — has to fall back on parsing the `@scope tokenContext` name, or on hardcoding a table of workflow to entity.
+
+This only adds the annotations; no behaviour changes. `Render::onValidateValues()` has a branch that would use `fkEntity` to check delegated access, but it tests `$params['check_permissions']` against an undefined `$params`, so it never runs. Worth fixing separately — note that it would then reject the ExampleData previews, whose modelProps carry ids such as `contributionID: 50` that need not exist on the site.
+
+(cherry picked from commit c14d1fa6282fe81d6c047969e3677e1065445c94)
+
+ef0877ef37efd37a36a793c821647ccfcdab907bJohannes Filtersecurity/core#259 WorkflowMessage.render: check access to every referenced record
+
+67cadf052d132dbe992d3150b485c640d665f3e4Seamus Leesecurity/core#292 security/core#290 Ensure that logged in users have edit contributions permission to edit payments
+139e5d6dbd8b1b6e379cadd370fd9fa651988c8ebenjamincore/security#153 protect against iframe session fixation
+017536253dfefe1e5dc64fa546bc0c2dbae40bc7Seamus Leesecurity/core#289 Ensure that logged in user has delete membership permission before deleting memberships
+0650229b66daa1959aa6c4812363e1be80440476Johannes Filtersecurity/core#262 Financial batch export: check export permission for every batch
+
+3a2c5bca79b094730917b6cf1a2c73025d96c133Seamus LeePort getDefaultStatusID function from 6.21
+a15013488b36f758e22063375d858bbb153c79eaJohannes Filtersecurity/core#266 Legacy custom searches: escape form values in SQL
+
+a2732bfc9dfa4ec29d7a706fd0e942f525b847c5Johannes Filtersecurity/core#263 Afform: limit manage own afform to submissions of the user's own forms
+
+0f981e92f0a69628a8233df521b10aaf0afd062dcolemanwHarden CRM_SMS_Page_CallbackFixes security/core#285
+
+2a6661479ab068425aac77bb3a2623b731cf26d9Johannes Filtersecurity/core#257 Afform: only load ids from args that the Existing field offers
+
+b0b5ccb7dbe76973f37e158cc43dbb5117ee0152Johannes Filtersecurity/core#260 Contact tasks: check edit permission on every selected contact
+
+9a8ca408ab0fdda77f71423147041588abb0f469Johannes Filtersecurity/core#258 SearchKit: honour acl_bypass only for a stored search and display
+
+e671e0c235c8ceb5654c04b10861eaa719799842Johannes FilterDedupe rules: require "administer dedupe rules" to delete a rule groupcivicrm/contact/deduperules is open to users with "merge duplicate
+contacts", and its delete branch ran without a further check, through
+GET. The edit form already requires "administer dedupe rules"; the
+delete branch now does the same.
+
+
+6980601e1cf358f1c056244eb1df9a850481ddc2Johannes Filtersecurity/core#280 PCP: one edit check for all page actions, keep a page's campaign on editReplace isOwner() with CRM_PCP_BAO_PCP::checkEditPermission() (owner or
+administer CiviCRM) and use it in the campaign wizard, the PCP form and
+PCPInfo. Editing an existing page takes its contribution page and type
+from the stored record, not from the request. The PCP form validates the
+id it reads from the query string. Form tests cover the wizard for
+anonymous, non-owner, owner and administrator.
+
+
+b5ced2a9e68600777f0839a9e420192ec7045411EZO Labs SecurityPCP: only the owner or an administrator may edit a Personal Campaign PageThe campaign form loads a Personal Campaign Page by the id in the request and
+writes it back without checking who owns it, so any visitor who can reach the
+public form can rewrite another contact's page. Require the owner (or
+administer CiviCRM) before the form loads or saves the page, and add a
+regression test.
+
+d0a8058b6f008eed6171cc299a8e45234e04dae8Johannes Filtersecurity/core#267 Search query: escape amount ranges, mailing job status and contribution filters
+
+b4d4eb0ab484d6e96405b014bb833e935104d2deJohannes Filtersecurity/core#268 ContribSYBNT search: build the contact ACL before the WHERE clause
+
+cb995b27c0a0f4fe7a34093ae8f7d95d775427e9Johannes Filtersecurity/core#275 Standalone: keep a denied page's Angular settings off the login formAn anonymous request for a denied path renders the login form on that
+path, so the Angular loader added the default modules of the denied page
+(civicrm/a: CiviMail settings with mailing headers, footers and up to 25
+email addresses of arbitrary contacts). The login page now loads its
+modules for civicrm/login. CiviMail no longer sends the unused emailAdd
+list, whose query returned arbitrary emails without a logged-in contact.
+
+
+df13709c7e600fb033afd6945fc91b2295057038Johannes Filtersecurity/core#273 Invoice PDF: test a contact id sent by POSTThe invoice route checks the cid in the query string while getPrintPDF()
+reads cid from the request, where POST wins. Test that a 'view my
+invoices' user cannot print another contact's invoice that way, and can
+still print their own.
+
+
+2bb3d979d68b565adcb8be4e44854a61d3011a11Marcelo CorreaInvoice PDF: limit 'view my invoices' to the logged-in contactThe invoice route's access check (CRM_Core_Permission::checkDownloadInvoice)
+compares the logged-in contact with $_GET['cid'], but getPrintPDF() reads
+cid and id from $_REQUEST, where POST wins. For users without 'access
+CiviContribute', validateContributionIds() now also requires the contact to
+be the logged-in contact.
+
+Follow-up to security/core#221.
+
+118fc4f0412d0acc030d1d016398de9544ec91d1Seamus LeeMerge pull request #38399 from jfilter/port-38398-6.20ClassScanner - CLI flush leaves web requests with a stale class index (6.20)

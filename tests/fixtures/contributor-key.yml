@@ -1,0 +1,60 @@
+# This is a key of GitHub handles to real contributors' names and organizations,
+# to be used for preparing credits for release notes.
+---
+- github      : acrollet
+  name        : Adrian Rollett
+  organization: Roomify, LLC
+
+- github      : adixon
+  name        : Alan Dixon
+  organization: Blackfly Solutions
+
+- github      : adriano66
+  organization: Future Processing
+  name        : Adrian
+
+- name        : Alexander Ferreras
+
+- github      : agh1
+  name        : Andie Hunt
+  organization: AGH Strategies
+
+- github      : agileware
+  name        : Agileware Team
+  organization: Agileware Pty Ltd
+
+- github      : agileware-dev
+  name        : Agileware Team
+  organization: Agileware Pty Ltd
+
+- github      : agileware-fj
+  name        : Francis Whittle
+  organization: Agileware Pty Ltd
+
+- github      : agileware-iris
+  name        : Iris
+  organization: Agileware Pty Ltd
+
+- github      : agileware-justin
+  name        : Justin Freeman
+  organization: Agileware Pty Ltd
+
+- github      : agileware-pengyi
+  name        : Pengyi Zhang
+  organization: Agileware Pty Ltd
+
+- github      : ahed-compucorp
+  name        : Ahed Eid
+  organization: CompuCorp
+
+- github      : AHowiller
+  name        : Andreas Howiller
+  organization: civiservice.de
+
+- github      : ajdavis
+  name        : A. Jesse Jiryu Davis
+  organization: MongoDB
+
+- github      : ajesamson
+  name        : Samson Alajede
+
